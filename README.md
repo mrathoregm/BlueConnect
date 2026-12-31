@@ -19,3 +19,6 @@ If an unknown phone has been paired, follow the JBL factory-reset procedure in t
 
 ## Build
 GitHub Actions builds on every push to `main`, uploads an APK artifact, and publishes a Release asset.
+
+
+Build status: the latest source includes the Kotlin compile fixes and will be validated by the next Actions run.

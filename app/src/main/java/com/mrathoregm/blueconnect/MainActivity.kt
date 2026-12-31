@@ -96,6 +96,7 @@ class MainActivity : Activity() {
             "Scan" -> scanPage()
             "Settings" -> settings()
             "About" -> about()
+            "Secure" -> secureJbl()
             "Details" -> details()
         }
     }
@@ -127,6 +128,14 @@ class MainActivity : Activity() {
         page.addView(quick)
         space(16)
         card {
+            addView(label("JBL SECURE CONTROL", 12, cyan, true))
+            addView(label("Protect your Tune 245NC connection", 17, white, true))
+            addView(label("Quick access to pairing security, JBL controls and connection recovery.", 13, muted))
+            space(8)
+            pillButton("Open JBL Secure Control  →", cyan) { navigate("Secure") }
+        }
+        space(12)
+        card {
             addView(label("MULTIPOINT INSIGHT", 12, cyan, true))
             addView(label("Can BlueConnect show the other phone?", 17, white, true))
             addView(label("Only when your earbuds expose that information. Android does not normally reveal every phone connected to multipoint earbuds.", 13, muted))
@@ -139,6 +148,8 @@ class MainActivity : Activity() {
         if (list.isEmpty()) emptyState("⌁", "Nothing paired", "Your paired earbuds, headphones and speakers will appear here.", "Pair a device") { openBluetoothSettings() }
         list.forEach { deviceTile(it, true) }
         space(12)
+        pillButton("JBL Secure Control", cyan) { navigate("Secure") }
+        space(8)
         pillButton("Manage pairing in Android settings", cyan) { openBluetoothSettings() }
     }
 
@@ -162,12 +173,58 @@ class MainActivity : Activity() {
         settingsRow("Bluetooth system settings", "Pair, disconnect or forget devices", "↗") { openBluetoothSettings() }
         settingsRow("App permissions", "Manage nearby-device permissions", "↗") { startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$packageName"))) }
         settingsRow("Refresh device list", "Reload paired devices from Android", "⟳") { render() }
+        settingsRow("JBL Secure Control", "Tune 245NC connection protection", "›") { navigate("Secure") }
         settingsRow("About BlueConnect", "Version and app information", "›") { navigate("About") }
         space(16)
         card {
             addView(label("PRIVACY FIRST", 12, cyan, true))
             addView(label("No account. No cloud. No tracking.", 17, white, true))
             addView(label("Device discovery and paired-device information stay on this phone. BlueConnect does not upload your Bluetooth data.", 13, muted))
+        }
+    }
+
+    private fun secureJbl() {
+        title("JBL Secure Control", "Tune 245NC • connection protection")
+        card {
+            addView(label("◉  JBL TUNE 245NC TWS", 17, white, true))
+            addView(label("Multipoint supports up to 2 connected devices.", 13, cyan, true))
+            addView(label("The JBL guide shows a touch gesture for adding a second device. Another phone may occupy the second connection slot.", 13, muted))
+        }
+        space(14)
+        heading("ONE-TAP TOOLS", "Use the official controls")
+        pillButton("Open JBL Headphones app  ↗", cyan) { openJblApp() }
+        space(8)
+        pillButton("Open this phone's Bluetooth settings  ↗", cyan) { openBluetoothSettings() }
+        space(16)
+        heading("SECURE YOUR EARBUDS", "Recommended travel setup")
+        card {
+            addView(label("1. Remove unknown pairings", 16, white, true))
+            addView(label("If you suspect someone has paired their phone, use the JBL factory-reset procedure from the official guide. This clears the earbuds' pairing state; it does not identify the other phone.", 13, muted))
+            space(10)
+            addView(label("2. Pair your own phone again", 16, white, true))
+            addView(label("After reset, pair only with your Galaxy phone. On any phone you previously used, choose Forget/Unpair for the JBL earbuds if you no longer want it saved.", 13, muted))
+            space(10)
+            addView(label("3. Avoid opening pairing mode in public", 16, white, true))
+            addView(label("Keep the case closed when not using the earbuds. Do not use the multipoint-add gesture while travelling unless you intend to add a second device.", 13, muted))
+        }
+        space(14)
+        card {
+            addView(label("IMPORTANT LIMITATION", 12, Color.rgb(255, 190, 88), true))
+            addView(label("BlueConnect cannot remotely block, identify or disconnect a stranger's phone from the earbuds. Android and JBL do not expose that control to third-party apps. The Bluetooth settings shortcut manages this phone's own connection only.", 13, muted))
+        }
+        space(14)
+        pillButton("Open official JBL support", cyan) {
+            try { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://support.jbl.com/"))) } catch (_: Exception) {}
+        }
+    }
+
+    private fun openJblApp() {
+        try {
+            val launch = packageManager.getLaunchIntentForPackage("jbl.stc.com")
+            if (launch != null) startActivity(launch)
+            else startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://play.google.com/store/apps/details?id=jbl.stc.com")))
+        } catch (_: Exception) {
+            try { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://play.google.com/store/apps/details?id=jbl.stc.com"))) } catch (_: Exception) {}
         }
     }
 
@@ -293,7 +350,7 @@ beautifully managed.", 28, white, true))
 
     private fun bottomNav(): LinearLayout {
         val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setPadding(dp(6), dp(5), dp(6), dp(7)); setBackgroundColor(Color.rgb(12, 20, 38)) }
-        listOf("Home" to "⌂", "Devices" to "◉", "Scan" to "⌕", "Settings" to "⚙", "About" to "ⓘ").forEach { (tab, icon) ->
+        listOf("Home" to "⌂", "Devices" to "◉", "Scan" to "⌕", "Secure" to "◆", "Settings" to "⚙").forEach { (tab, icon) ->
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setOnClickListener { navigate(tab) } }
             col.addView(label(icon, 21, if (activeTab == tab) cyan else muted, true).apply { gravity = Gravity.CENTER })
             col.addView(label(tab, 10, if (activeTab == tab) cyan else muted, activeTab == tab).apply { gravity = Gravity.CENTER })

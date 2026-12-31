@@ -287,8 +287,7 @@ class MainActivity : Activity() {
         page.addView(r)
         space(18)
         page.addView(label("Hello there 👋", 14, muted))
-        page.addView(label("Your Bluetooth,
-beautifully managed.", 28, white, true))
+        page.addView(label("Your Bluetooth,\\nbeautifully managed.", 28, white, true))
     }
 
     private fun title(t: String, sub: String) {

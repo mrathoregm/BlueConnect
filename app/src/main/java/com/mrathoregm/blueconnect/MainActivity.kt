@@ -24,7 +24,7 @@ import android.widget.TextView
 
 class MainActivity : Activity() {
     private val adapter: BluetoothAdapter? by lazy { getSystemService(BluetoothManager::class.java)?.adapter }
-    private lateinit var page: LinearLayout
+    private lateinit var page: LinearLayout\n    private lateinit var navBar: LinearLayout
     private lateinit var scroll: ScrollView
     private var activeTab = "Home"
     private var selectedDevice: BluetoothDevice? = null
@@ -64,7 +64,7 @@ class MainActivity : Activity() {
         page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(18), dp(20), dp(18)) }
         scroll.addView(page)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
-        root.addView(bottomNav(), LinearLayout.LayoutParams(-1, dp(70)))
+        navBar = bottomNav()\n        root.addView(navBar, LinearLayout.LayoutParams(-1, dp(70)))
         setContentView(root)
         val filter = IntentFilter().apply {
             addAction(BluetoothDevice.ACTION_FOUND)
@@ -291,7 +291,7 @@ beautifully managed.", 28, white, true))
         return b
     }
 
-    private fun bottomNav(): View {
+    private fun bottomNav(): LinearLayout {
         val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER; setPadding(dp(6), dp(5), dp(6), dp(7)); setBackgroundColor(Color.rgb(12, 20, 38)) }
         listOf("Home" to "⌂", "Devices" to "◉", "Scan" to "⌕", "Settings" to "⚙", "About" to "ⓘ").forEach { (tab, icon) ->
             val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setOnClickListener { navigate(tab) } }
@@ -302,7 +302,7 @@ beautifully managed.", 28, white, true))
         return bar
     }
 
-    private fun navigate(tab: String) { activeTab = tab; render(); (findViewById<View>(android.R.id.content) as? View)?.invalidate() }
+    private fun navigate(tab: String) {\n        activeTab = tab\n        render()\n        val root = findViewById<LinearLayout>(android.R.id.content).getChildAt(0) as? LinearLayout\n        if (root != null) { root.removeView(navBar); navBar = bottomNav(); root.addView(navBar, LinearLayout.LayoutParams(-1, dp(70))) }\n    }
     private fun card(block: LinearLayout.() -> Unit) {
         val c = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(16), dp(16), dp(16)); background = rounded(panel, 22); block() }
         page.addView(c, LinearLayout.LayoutParams(-1, -2))

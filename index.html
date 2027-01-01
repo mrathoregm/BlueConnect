@@ -85,7 +85,7 @@ body{min-height:100svh}
 </main>
 <script>
 (()=>{'use strict';
-const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d',{alpha:true}),scenes=[...document.querySelectorAll('.scene')],credit=document.getElementById('credit'),progress=document.getElementById('progress'),replay=document.getElementById('replay');
+const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d',{alpha:true}),scenes=[...document.querySelectorAll('.scene')],credit=document.getElementById('credit'),progress=document.getElementById('progress'),replay=document.getElementById('replay'),countEl=document.querySelector('.count');
 const palette=['#ffe58b','#ff70c8','#67eaff','#a18aff','#83ffd2','#ff9b69'];
 let w=0,h=0,dpr=1,particles=[],rockets=[],raf=0,start=0,last=0,lastScene=-1,done=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -100,7 +100,7 @@ function draw(now){ctx.clearRect(0,0,w,h);
 for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.tail.push([r.x,r.y]);if(r.tail.length>5)r.tail.shift();r.y+=r.vy;r.vy+=.075;ctx.beginPath();r.tail.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle='#fff0bd';ctx.lineWidth=1.5;ctx.stroke();if(r.y<r.top){burst(r.x,r.y,38);rockets.splice(i,1)}}
 for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.992;p.vy+=p.rect?.025:.035;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.col;if(p.rect){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(now*.003);ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.7);ctx.restore()}else ctx.fillRect(p.x,p.y,p.r,p.r);if(p.life<=0||p.y>h+25)particles.splice(i,1)}ctx.globalAlpha=1}
 function frame(now){if(!start)start=now;const elapsed=(now-start)/1000;if(now-last>=30){last=now;draw(now);if(elapsed<14.5&&!reduced&&Math.random()<.055)launch();if([1.7,4.7,7.5,9.2,11.4,13.7].some(t=>Math.abs(elapsed-t)<.04))burst(w*(.18+Math.random()*.64),h*(.16+Math.random()*.3),52)}
-const idx=elapsed<2.2?0:elapsed<4.5?1:elapsed<7.4?2:elapsed<11.2?3:4;setScene(idx);progress.style.width=Math.min(100,elapsed/15*100)+'%';
+const idx=elapsed<2.2?0:elapsed<4.5?1:elapsed<7.4?2:elapsed<11.2?3:4;setScene(idx);if(elapsed<2.2)countEl.textContent=String(Math.max(1,Math.ceil((2.2-elapsed)/.73)));progress.style.width=Math.min(100,elapsed/15*100)+'%';
 if(elapsed>11.2)credit.classList.add('show');
 if(elapsed>14.7&&!done){done=true;if(!reduced){confetti();for(let i=0;i<4;i++)burst(w*(.12+i*.25),h*.23,28)}}
 if(elapsed<16||(particles.length||rockets.length)){raf=requestAnimationFrame(frame)}else{progress.style.width='100%';raf=0}}

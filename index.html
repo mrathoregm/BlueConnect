@@ -120,6 +120,66 @@ html,body{background:#080d1c}
 .sparkle-rail{color:#e9d5a766;text-shadow:0 0 22px #d8b66c;letter-spacing:clamp(2rem,13vw,10rem)}
 @media(max-width:520px){.topline{font-size:8px;letter-spacing:.32em}.kicker{letter-spacing:.29em}.subline{line-height:1.6;max-width:92vw}.stage:after{bottom:16px}}
 
+/* FINAL AMOLED + LUXURY COLOR MASTER PASS */
+html,body{background:#050817!important}
+.stage{
+ background:
+ radial-gradient(ellipse 75% 55% at 50% 112%,rgba(157,53,105,.34),transparent 72%),
+ radial-gradient(ellipse 55% 60% at 4% 40%,rgba(18,105,126,.28),transparent 74%),
+ radial-gradient(ellipse 58% 62% at 98% 34%,rgba(104,53,143,.30),transparent 72%),
+ radial-gradient(ellipse 46% 40% at 50% 8%,rgba(47,65,117,.28),transparent 76%),
+ linear-gradient(145deg,#071426 0%,#10102a 34%,#180f2a 63%,#071321 100%)!important;
+}
+.stage:before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:0;border-radius:0;
+ background:
+ linear-gradient(180deg,rgba(3,7,20,.10),transparent 35%,rgba(4,7,20,.24)),
+ radial-gradient(ellipse at center,transparent 28%,rgba(1,4,13,.56) 100%);
+ box-shadow:inset 0 0 150px 25px rgba(0,0,0,.55);
+}
+.stage:after{content:"✧  ✦  ✧  ✦  ✧";color:#ffe4a8cc;text-shadow:0 0 10px #ffd78a,0 0 28px #ff8cc8;letter-spacing:1.4em}
+.orb{filter:blur(95px);opacity:.34;mix-blend-mode:screen}
+.orb.a{background:#087d91;opacity:.28}
+.orb.b{background:#a52e73;opacity:.25}
+.orb.c{background:#b17a26;opacity:.19}
+.grid{opacity:.018}
+.topline{color:#f0dfb9;text-shadow:0 0 12px #e7c477,0 0 28px #9d79d4}
+.kicker{color:#ffe1a0;text-shadow:0 0 14px #eab85d,0 0 32px #e77ba0}
+.gradient{
+ background:linear-gradient(100deg,#fffef4 0%,#ffe7a0 13%,#d9a84f 27%,#fff1c8 39%,#eaa5c3 55%,#c4a6e8 72%,#8bd8e5 88%,#fff2c4 100%);
+ background-size:320% auto;background-clip:text;-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 16px rgba(255,190,111,.32));
+ animation:gradient 7s ease-in-out infinite alternate;
+}
+.headline{font-weight:1000;letter-spacing:-.06em;text-shadow:0 8px 30px #02030a,0 0 48px #d78bce38}
+.subline{color:#e8e5f4;text-shadow:0 2px 14px #02030a}
+.glass{border:1px solid #e9c77c88;background:linear-gradient(110deg,#f5d58b25,#d28ab522,#8bbde51c);box-shadow:inset 0 1px #fff5,0 12px 42px #0008,0 0 26px #e7c06b26;color:#fff0cb}
+.year-wrap:before{border:1px solid #f2ce7d99;box-shadow:0 0 22px #f0c36b77,0 0 75px #d889c34a,inset 0 0 70px #f0c36b24}
+.year-wrap:after{border:1px solid #75d9efaa;box-shadow:0 0 24px #65d9ef77,0 0 70px #7c8fe044,inset 0 0 70px #65d9ef20}
+.year{
+ background:linear-gradient(180deg,#fffef4 0%,#fff0b8 13%,#d6a94e 29%,#fff2c9 42%,#e9a5c0 58%,#b5a0df 77%,#8ed9e9 100%);
+ background-clip:text;-webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 5px 15px #ffdc8c88) drop-shadow(0 14px 36px #d979b477);
+ -webkit-text-stroke:1px #fff4d5a8;
+}
+.reflection{opacity:.17;filter:blur(2.5px);background:linear-gradient(#ffe8a8,#d98eae,#8fb9df);background-clip:text;-webkit-background-clip:text;color:transparent}
+.wish{border:1px solid #e8d19a55;background:linear-gradient(110deg,#fff0c51a,#e5a8d315,#9acde315);box-shadow:inset 0 1px #fff3,0 12px 35px #0005,0 0 22px #d7ad6b12;color:#fff8eb}
+.wish strong{color:#ffe29a;text-shadow:0 0 13px #f3bf64aa}
+.credit-label{color:#e3d7c5}
+.credit-name{background:linear-gradient(90deg,#fff4ca,#e9bd65,#f0a8c8,#b7a5e9,#91d8e7);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #e8b96a66)}
+.replay{border:1px solid #e8c77e99;background:linear-gradient(135deg,#1a2440eF,#351b3ceF);color:#ffedc6;box-shadow:0 8px 28px #0008,0 0 18px #d4a65c22}
+.progress{height:3px;background:linear-gradient(90deg,#f5d17a,#ed8cb8,#9f8de3,#70d7e6);box-shadow:0 0 18px #e9b96e}
+#fx{filter: saturate(1.32) contrast(1.08)}
+@media(max-width:520px){
+ .stage{background:
+ radial-gradient(ellipse 90% 48% at 50% 110%,rgba(157,53,105,.35),transparent 72%),
+ radial-gradient(ellipse 75% 55% at 0% 30%,rgba(18,105,126,.25),transparent 75%),
+ radial-gradient(ellipse 80% 55% at 100% 35%,rgba(104,53,143,.27),transparent 72%),
+ linear-gradient(145deg,#071426,#11102b 52%,#071321)!important}
+ .topline{font-size:8px;letter-spacing:.3em}
+ .kicker{letter-spacing:.27em}
+}
+
 </style>
 </head>
 <body>
@@ -141,7 +201,7 @@ const scenes=[document.getElementById('intro'),document.getElementById('greeting
 const palettes=[['#fff4cf','#e8bd63','#c98745'],['#fff0f0','#d94b5b','#ff9a75'],['#f2ffe8','#45bd83','#c8f06a'],['#e9f3ff','#477fd1','#9bd7ff'],['#fff0fa','#c45b91','#f3b7d3'],['#f5edff','#8d68c5','#c7a8ef'],['#fff9dc','#f0d36e','#fffdf0'],['#e6ffff','#49b9b5','#b8f4e5']];
 let w=0,h=0,dpr=1,particles=[],rockets=[],stars=[],shooters=[],raf=0,start=0,lastDraw=0,lastScene=-1,milestones=new Set(),finished=false,lastLaunch=0,lastStar=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resize(){dpr=Math.min(devicePixelRatio||1,1.35);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(260,Math.floor(w*h/2900))},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,phase:Math.random()*6.28,speed:.0007+Math.random()*.0018,tint:['#fff4d6','#b9d9f2','#e8c5d8','#d7c7ff'][Math.random()*4|0]}))}
+function resize(){dpr=Math.min(devicePixelRatio||1,1.35);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(620,Math.floor(w*h/1250))},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,phase:Math.random()*6.28,speed:.0007+Math.random()*.0018,tint:['#fff4d6','#b9d9f2','#e8c5d8','#d7c7ff'][Math.random()*4|0]}))}
 addEventListener('resize',resize,{passive:true});resize();
 function showScene(n){if(n===lastScene)return;lastScene=n;scenes.forEach((el,i)=>{el.classList.toggle('active',i===n);el.classList.remove('play')});void scenes[n].offsetWidth;scenes[n].classList.add('play')}
 function burst(x,y,style='chrysanthemum',power=1){const palette=palettes[Math.random()*palettes.length|0],count=Math.floor((style==='willow'?96:style==='ring'?72:style==='crackle'?105:84)*power),base=Math.random()*Math.PI*2;for(let i=0;i<count&&particles.length<900;i++){const a=base+i/count*Math.PI*2+(Math.random()-.5)*.055;let speed=(style==='willow'?2.0:style==='ring'?3.0:2.4)+Math.random()*(style==='willow'?3.0:style==='crackle'?4.2:3.5);if(style==='peony')speed*=.78;const vx=Math.cos(a)*speed,vy=Math.sin(a)*speed;particles.push({x,y,px:x,py:y,vx,vy,gravity:style==='willow'?.052:.038,drag:style==='willow'?.991:.987,life:style==='willow'?125+Math.random()*42:82+Math.random()*35,max:style==='willow'?170:117,r:style==='crackle'?1+Math.random()*1.5:1.15+Math.random()*1.8,col:palette[Math.random()*palette.length|0],twinkle:Math.random()>.48,trail:true})}

@@ -204,6 +204,18 @@ html,body,.stage{background:#000!important}
 .progress{background:linear-gradient(90deg,#9f7d42,#e2c98e,#a8b4c2);box-shadow:0 0 12px #b99a5c55}
 @media(max-width:520px){.signature{font-size:9px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,calc(env(safe-area-inset-bottom) + 7px))}.topline{font-size:8px;letter-spacing:.28em}}
 
+
+
+/* AMOLED HARD BLACK: remove every decorative light source; keep fireworks only */
+html,body,.stage,.scene{background:#000!important;background-image:none!important}
+.stage:before,.stage:after,.year-wrap:before,.year-wrap:after,.reflection{display:none!important;content:none!important}
+.ambient,.ambient *,.sparkle-rail{display:none!important;visibility:hidden!important;opacity:0!important}
+#fx{background:transparent!important;filter:none!important}
+.topline,.kicker,.headline,.gradient,.subline,.year,.wish,.wish strong,.signature{ text-shadow:none!important;filter:none!important; }
+.glass,.wish{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.year-wrap{box-shadow:none!important;filter:none!important}
+.replay{background:#000!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.progress{box-shadow:none!important}
 </style>
 </head>
 <body>

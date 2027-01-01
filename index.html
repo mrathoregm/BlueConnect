@@ -379,6 +379,43 @@ html,body,.stage{background:#000!important;background-image:none!important}
  .signature{bottom:max(12px,calc(env(safe-area-inset-bottom) + 9px))!important}
  .credit-by{font-size:8px!important}.credit-author{font-size:17px!important}
 }
+
+/* FINAL FIX: compact metallic-gold 2027 and two-line creator credit */
+.year{
+  font-size:clamp(88px,23vw,205px)!important;
+  font-weight:950!important;
+  letter-spacing:-.085em!important;
+  background:linear-gradient(180deg,#fffbe6 0%,#ffe9a0 18%,#e8bd59 43%,#b77b28 68%,#f7d878 86%,#fff4c8 100%)!important;
+  background-size:100% 260%!important;
+  background-clip:text!important;-webkit-background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:0!important;
+  filter:drop-shadow(0 4px 16px #d8a94466)!important;
+}
+@keyframes goldYearShimmerFinal{
+  from{background-position:50% 0%;filter:drop-shadow(0 3px 10px #d8a94455)}
+  to{background-position:50% 100%;filter:drop-shadow(0 5px 20px #f1ca6c99)}
+}
+.scene.play .year{animation:yearIn 1.25s cubic-bezier(.16,1,.3,1) both,goldYearShimmerFinal 5s 1.25s ease-in-out infinite alternate!important}
+.signature{
+  position:fixed!important;left:50%!important;right:auto!important;
+  bottom:max(20px,calc(env(safe-area-inset-bottom) + 16px))!important;
+  transform:translateX(-50%)!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;width:max-content!important;max-width:calc(100vw - 28px)!important;
+  text-align:center!important;white-space:nowrap!important;z-index:30!important;
+  opacity:1!important;margin:0!important;
+}
+.credit-by{display:block!important;font-size:10px!important;font-weight:650!important;
+  letter-spacing:.22em!important;color:#f0dfb7!important;-webkit-text-fill-color:#f0dfb7!important}
+.credit-author{display:block!important;margin:0!important;font-size:clamp(19px,4.8vw,25px)!important;
+  font-weight:900!important;letter-spacing:.06em!important;
+  background:linear-gradient(90deg,#ffe58a,#ff5a9e,#56caff,#65e69c,#ffe58a)!important;
+  background-size:350% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+  animation:flowingTextColours 5s ease-in-out infinite!important}
+@media(max-height:650px){.year{font-size:clamp(76px,19vh,150px)!important}.signature{bottom:max(12px,calc(env(safe-area-inset-bottom) + 9px))!important}}
+
 </style>
 </head>
 <body>

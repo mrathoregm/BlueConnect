@@ -219,6 +219,48 @@ html,body,.stage,.scene{background:#000!important;background-image:none!importan
 
 /* Persistent centered creator credit */
 .signature{position:fixed!important;left:50%!important;right:auto!important;bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px))!important;transform:translateX(-50%)!important;width:max-content!important;max-width:calc(100vw - 24px)!important;text-align:center!important;white-space:nowrap!important;font-size:clamp(12px,2.8vw,15px)!important;font-weight:700!important;letter-spacing:.13em!important;color:#d8c49a!important;opacity:.94!important;text-shadow:none!important;z-index:20!important}
+
+/* Refined cinematic typography; keep the existing text colours */
+.headline{
+  font-family:"Bodoni 72","Didot","Times New Roman",serif!important;
+  font-weight:700!important;
+  letter-spacing:.012em!important;
+  line-height:1.04!important;
+  font-kerning:normal;
+}
+#intro .headline,#greeting .headline,#finale .headline{
+  font-variant:small-caps;
+  letter-spacing:.025em!important;
+}
+.kicker{
+  font-family:"Bodoni 72","Didot",Georgia,serif!important;
+  font-style:italic;
+  letter-spacing:.16em!important;
+}
+.subline,.glass,.wish{
+  font-family:Georgia,"Times New Roman",serif!important;
+  letter-spacing:.035em!important;
+}
+.signature{
+  position:fixed!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:max(19px,calc(env(safe-area-inset-bottom) + 15px))!important;
+  transform:translateX(-50%)!important;
+  width:max-content!important;
+  max-width:calc(100vw - 24px)!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(13px,3vw,16px)!important;
+  font-weight:700!important;
+  font-style:italic!important;
+  letter-spacing:.10em!important;
+  color:#d8c49a!important;
+  opacity:.96!important;
+  text-shadow:none!important;
+  z-index:20!important;
+}
 </style>
 </head>
 <body>

@@ -288,6 +288,33 @@ html,body,.stage{background:#000!important;background-image:none!important}
 .wish strong{color:#ffe56e!important;text-shadow:0 0 12px #ff9c3d99!important}
 .signature{color:#8ff4ff!important;text-shadow:0 0 12px #5b7dff99!important}
 
+
+/* REALISTIC MULTICOLOUR AERIAL FIREWORKS + ANIMATED TYPE + CREATOR CREDIT */
+#fx{filter:saturate(1.65) contrast(1.16)!important}
+.topline,.kicker,.headline.gradient,.subline,.glass,.year,.wish,.wish strong{
+ background:linear-gradient(100deg,#fff3a6 0%,#ff5b62 15%,#4eea91 31%,#54baff 47%,#ffe45c 63%,#ff79c8 79%,#fff3a6 100%)!important;
+ background-size:320% auto!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:celebrationColour 7s linear infinite!important;
+}
+@keyframes celebrationColour{to{background-position:320% center}}
+.glass,.wish{border-color:#d9b8ff66!important}
+.signature{
+ display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;
+ bottom:max(12px,calc(env(safe-area-inset-bottom) + 9px))!important;
+ font-style:normal!important;letter-spacing:.08em!important;
+}
+.credit-by{font-size:9px!important;font-weight:600!important;letter-spacing:.24em!important;color:#d9d0e9!important}
+.credit-divider{font-size:11px!important;letter-spacing:.18em!important;color:#e9c879!important;line-height:1.1!important}
+.credit-author{
+ display:block!important;font-size:clamp(17px,4vw,21px)!important;font-weight:900!important;
+ letter-spacing:.07em!important;
+ background:linear-gradient(90deg,#fff0a0,#ff5c9f,#54caff,#64e99b,#fff0a0)!important;
+ background-size:250% auto!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:celebrationColour 5s linear infinite!important;
+}
+@media(max-width:520px){.credit-by{font-size:8px!important}.credit-author{font-size:18px!important}}
 </style>
 </head>
 <body>
@@ -300,7 +327,7 @@ html,body,.stage{background:#000!important;background-image:none!important}
  <section class="scene" id="greeting"><div class="kicker">A moment made for new beginnings</div><h2 class="headline gradient">Happy<br>New Year!</h2><div class="subline">May wonder find you everywhere</div><div class="glass">Cheers to everything ahead ✨</div></section>
  <section class="scene" id="year-scene"><div class="kicker">A whole new chapter begins</div><div class="year-wrap"><div class="year">2027</div><div class="reflection">2027</div></div><div class="subline">A universe of new possibilities</div></section>
  <section class="scene" id="finale"><div class="kicker">A little wish for your year</div><h2 class="headline gradient" style="font-size:clamp(30px,7vw,70px)">May your year<br>shine brighter.</h2><div class="wishes"><div class="wish">May hope lead you to <strong>beautiful beginnings.</strong></div><div class="wish">May courage turn every dream into <strong>reality.</strong></div><div class="wish">May love, peace and happiness stay with you. ✨</div></div></section>
- <div class="signature">Created by Mohit Rathore</div><button class="replay" id="replay" type="button">↻ Replay</button><div class="progress" id="progress"></div>
+ <div class="signature"><span class="credit-by">CREDIT BY</span><span class="credit-divider">•• — ••</span><strong class="credit-author">Mohit Rathore</strong></div><button class="replay" id="replay" type="button">↻ Replay</button><div class="progress" id="progress"></div>
 </main>
 <script>
 (()=>{'use strict';
@@ -312,14 +339,26 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){dpr=Math.min(devicePixelRatio||1,1.35);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:0},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.25,phase:Math.random()*6.28,speed:.0007+Math.random()*.0018,tint:['#fff4d6','#b9d9f2','#e8c5d8','#d7c7ff'][Math.random()*4|0]}))}
 addEventListener('resize',resize,{passive:true});resize();
 function showScene(n){if(n===lastScene)return;lastScene=n;scenes.forEach((el,i)=>{el.classList.toggle('active',i===n);el.classList.remove('play')});void scenes[n].offsetWidth;scenes[n].classList.add('play')}
-function burst(x,y,style='chrysanthemum',power=1){const palette=palettes[Math.random()*palettes.length|0],count=Math.floor((style==='willow'?72:style==='ring'?54:style==='crackle'?78:64)*power),base=Math.random()*Math.PI*2;for(let i=0;i<count&&particles.length<650;i++){const a=base+i/count*Math.PI*2+(Math.random()-.5)*.055;let speed=(style==='willow'?2.0:style==='ring'?3.0:2.4)+Math.random()*(style==='willow'?3.0:style==='crackle'?4.2:3.5);if(style==='peony')speed*=.78;const vx=Math.cos(a)*speed,vy=Math.sin(a)*speed;particles.push({x,y,px:x,py:y,vx,vy,gravity:style==='willow'?.052:.038,drag:style==='willow'?.991:.987,life:style==='willow'?125+Math.random()*42:82+Math.random()*35,max:style==='willow'?170:117,r:style==='crackle'?1+Math.random()*1.5:1.15+Math.random()*1.8,col:palette[Math.random()*palette.length|0],twinkle:Math.random()>.48,trail:true})}
- for(let i=0;i<18&&particles.length<900;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*2.4;particles.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,gravity:.025,drag:.976,life:38+Math.random()*24,max:62,r:1.4+Math.random()*1.8,col:'#fff7df',twinkle:true,trail:true})}
- if(style==='crackle'){for(let i=0;i<24&&particles.length<900;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*5;particles.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,gravity:.07,drag:.96,life:24+Math.random()*25,max:50,r:1.4,col:'#fff1ad',twinkle:true,trail:true})}}}
+function burst(x,y,style='chrysanthemum',power=1){
+ const palette=palettes[Math.random()*palettes.length|0],count=Math.floor((style==='willow'?92:style==='ring'?76:style==='crackle'?104:style==='peony'?88:90)*power),base=Math.random()*Math.PI*2;
+ // A bright core flash gives each shell a real aerial-firework feel.
+ particles.push({x,y,px:x,py:y,vx:0,vy:0,gravity:0,drag:1,life:9,max:9,r:8,col:palette[0],twinkle:false,flash:true});
+ for(let i=0;i<count&&particles.length<850;i++){
+  const a=base+i/count*Math.PI*2+(Math.random()-.5)*(style==='ring'?.018:.075);
+  let speed=style==='willow'?2.2+Math.random()*2.7:style==='ring'?3.7+Math.random()*.35:style==='crackle'?2.1+Math.random()*5.2:style==='peony'?1.7+Math.random()*3.8:2.5+Math.random()*4.1;
+  if(style==='ring')speed*=1.12;
+  const col=palette[Math.random()<.72?Math.random()*palette.length|0:0];
+  particles.push({x,y,px:x,py:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,gravity:style==='willow'?.045:.035,drag:style==='willow'?.993:.982,life:style==='willow'?145+Math.random()*48:style==='crackle'?70+Math.random()*35:92+Math.random()*42,max:style==='willow'?195:140,r:style==='crackle'?1+Math.random()*1.4:1.2+Math.random()*1.7,col,twinkle:Math.random()>.35,trail:true});
+ }
+ // Fine white-gold sparks shimmer around the coloured outer burst.
+ for(let i=0;i<25&&particles.length<900;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*3.2;particles.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,gravity:.028,drag:.979,life:35+Math.random()*35,max:70,r:.8+Math.random()*1.4,col:Math.random()>.45?'#fff7df':palette[0],twinkle:true,trail:true})}
+ if(style==='crackle'){for(let i=0;i<35&&particles.length<950;i++){const a=Math.random()*Math.PI*2,sp=1.5+Math.random()*5;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,px:x,py:y,gravity:.065,drag:.96,life:22+Math.random()*24,max:48,r:1.1+Math.random(),col:palette[0],twinkle:true,trail:true})}}
+}
 function launch(x=Math.random()*w,kind){if(rockets.length<10){const palette=palettes[Math.random()*palettes.length|0];rockets.push({x,y:h+8,top:h*(.10+Math.random()*.40),vx:(Math.random()-.5)*.75,vy:-9.2-Math.random()*2.5,tail:[],palette,kind:kind||['chrysanthemum','peony','willow','ring','crackle'][Math.random()*5|0]})}}
 function confetti(){for(let i=0;i<150&&particles.length<520;i++)particles.push({x:Math.random()*w,y:-8-Math.random()*h*.3,vx:(Math.random()-.5)*2.7,vy:1+Math.random()*3,gravity:.018,drag:.997,life:130,max:130,r:2+Math.random()*3,col:palettes.flat()[Math.random()*15|0],rect:true,angle:Math.random()*6})}
 function draw(now){ctx.clearRect(0,0,w,h);for(const st of stars){const tw=.42+.58*(.5+.5*Math.sin(now*st.speed+st.phase));ctx.globalAlpha=tw*.88;ctx.fillStyle=st.tint;ctx.shadowBlur=st.r>1.05?9:4;ctx.shadowColor=st.tint;ctx.beginPath();ctx.arc(st.x,st.y,st.r*(.78+tw*.35),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;if(st.r>1.18){ctx.globalAlpha=tw*.32;ctx.fillRect(st.x-5,st.y-.35,10,.7);ctx.fillRect(st.x-.35,st.y-5,.7,10)}}if(false&&now-lastStar>1700&&!reduced&&Math.random()<.7){shooters.push({x:Math.random()*w*.85,y:Math.random()*h*.45,vx:5+Math.random()*3,vy:2+Math.random()*2,life:24}) ;lastStar=now}for(let i=shooters.length-1;i>=0;i--){const q=shooters[i];ctx.globalAlpha=q.life/24;ctx.strokeStyle='#fff0c5';ctx.lineWidth=1.5;ctx.shadowBlur=12;ctx.shadowColor='#d9c18a';ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x-q.vx*4,q.y-q.vy*4);ctx.stroke();ctx.shadowBlur=0;q.x+=q.vx;q.y+=q.vy;q.life--;if(q.life<=0)shooters.splice(i,1)}ctx.globalAlpha=1;
  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.tail.push([r.x,r.y]);if(r.tail.length>10)r.tail.shift();r.x+=r.vx;r.y+=r.vy;r.vy+=.055;const g=ctx.createLinearGradient(r.x,r.y+45,r.x,r.y);g.addColorStop(0,'transparent');g.addColorStop(1,r.palette[0]);ctx.beginPath();r.tail.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=g;ctx.lineWidth=2.2;ctx.shadowBlur=12;ctx.shadowColor=r.palette[1];ctx.stroke();ctx.shadowBlur=0;ctx.beginPath();ctx.arc(r.x,r.y,2.4,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();if(r.y<r.top||r.vy>-.4){burst(r.x,r.y,r.kind,1.05);rockets.splice(i,1)}}
- for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.life--;const alpha=Math.max(0,p.life/p.max);ctx.globalAlpha=alpha*(p.twinkle?.55+.45*Math.sin(now*.025+i):1);ctx.fillStyle=p.col;if(p.trail){ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.strokeStyle=p.col;ctx.lineWidth=p.r*.9;ctx.globalAlpha=alpha*.72;ctx.stroke();ctx.globalAlpha=alpha*(p.twinkle?.55+.45*Math.sin(now*.025+i):1)}if(p.rect){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle+now*.004);ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*2.1);ctx.restore()}else{ctx.shadowBlur= p.twinkle?9:4;ctx.shadowColor=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}if(p.life<=0||p.y>h+35)particles.splice(i,1)}ctx.globalAlpha=1}
+ for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.life--;const alpha=Math.max(0,p.life/p.max);ctx.globalAlpha=alpha*(p.twinkle?.55+.45*Math.sin(now*.025+i):1);ctx.fillStyle=p.col;if(p.flash){ctx.globalAlpha=Math.max(0,p.life/p.max)*.65;ctx.shadowBlur=34;ctx.shadowColor=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1-p.life/p.max*.45),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}else if(p.trail){ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.strokeStyle=p.col;ctx.lineWidth=p.r*.9;ctx.globalAlpha=alpha*.72;ctx.stroke();ctx.globalAlpha=alpha*(p.twinkle?.55+.45*Math.sin(now*.025+i):1)}if(p.rect){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle+now*.004);ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*2.1);ctx.restore()}else{ctx.shadowBlur= p.twinkle?9:4;ctx.shadowColor=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}if(p.life<=0||p.y>h+35)particles.splice(i,1)}ctx.globalAlpha=1}
 function finaleSalvo(){for(let i=0;i<6;i++){const x=w*(.12+i*.15);setTimeout(()=>launch(x,['willow','chrysanthemum','ring','peony','crackle'][i%5]),i*170)}}
 function reset(){cancelAnimationFrame(raf);particles=[];rockets=[];milestones.clear();lastScene=-1;finished=false;start=0;lastDraw=0;lastLaunch=0;progress.style.width='0%';showScene(0);raf=requestAnimationFrame(frame)}
 function frame(now){if(!start)start=now;const t=(now-start)/1000;

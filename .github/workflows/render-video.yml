@@ -1,0 +1,66 @@
+name: Render exact BlueConnect animation as MP4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/render-video.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and FFmpeg
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Record the live website animation
+        run: |
+          cat > record.py <<'PY'
+          import asyncio
+          from pathlib import Path
+          from playwright.async_api import async_playwright
+
+          async def main():
+              Path("recording").mkdir(exist_ok=True)
+              async with async_playwright() as p:
+                  browser = await p.chromium.launch()
+                  context = await browser.new_context(
+                      viewport={"width": 720, "height": 1280},
+                      device_scale_factor=1,
+                      record_video_dir="recording",
+                      record_video_size={"width": 720, "height": 1280},
+                      reduced_motion="no-preference"
+                  )
+                  page = await context.new_page()
+                  await page.goto("https://mrathoregm.github.io/BlueConnect/?video_render=1",
+                                  wait_until="networkidle", timeout=90000)
+                  await page.wait_for_timeout(22000)
+                  video = page.video
+                  await context.close()
+                  source = await video.path()
+                  await browser.close()
+                  Path("recording/source.webm").write_bytes(Path(source).read_bytes())
+
+          asyncio.run(main())
+          PY
+          python record.py
+          ffmpeg -y -i recording/source.webm -an -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart BlueConnect_New_Year_2027_Exact.mp4
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlueConnect-New-Year-2027-Exact-MP4
+          path: BlueConnect_New_Year_2027_Exact.mp4
+          if-no-files-found: error
+          retention-days: 30

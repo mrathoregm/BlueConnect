@@ -1,24 +1,12 @@
-# BlueConnect
+# Happy New Year 2027 🎆
 
-Premium, offline-first Android Bluetooth companion.
+A colourful, full-screen New Year celebration built with plain HTML, CSS and JavaScript.
 
-## Download
-[Download latest APK](https://github.com/mrathoregm/BlueConnect/releases/download/latest/app-debug.apk)
+- No backend, API, framework or paid service.
+- Responsive for phones and desktops.
+- Animated fireworks, sparkling stars, colourful bursts and confetti.
+- Main celebration runs for 10 seconds, then keeps the festive fireworks going.
+- Use **Replay celebration** to restart.
 
-## Features
-- Premium dark interface with BlueConnect launcher icon.
-- Paired device list, nearby Bluetooth discovery and device details.
-- Dedicated **JBL Secure Control** page for JBL Tune 245NC.
-- One-tap shortcuts to Android Bluetooth settings and the official JBL Headphones app.
-- Private, local-first design; no account or cloud backend.
-
-## JBL Tune 245NC security notes
-The official JBL quick start guide documents multipoint for a maximum of two devices and shows the touch gesture used to add a second device. BlueConnect provides a dedicated guide and safe shortcuts, but it cannot remotely identify, block, or disconnect another person's phone from the earbuds. Android does not expose that control to ordinary third-party apps.
-
-If an unknown phone has been paired, follow the JBL factory-reset procedure in the official guide, then pair the earbuds only with your own phone. Manage this phone's own Bluetooth connection through Android Settings.
-
-## Build
-GitHub Actions builds on every push to `main`, uploads an APK artifact, and publishes a Release asset.
-
-
-Build status: the latest source includes the Kotlin compile fixes and will be validated by the next Actions run.
+## GitHub Pages
+In repository **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then Save.

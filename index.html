@@ -315,6 +315,70 @@ html,body,.stage{background:#000!important;background-image:none!important}
  animation:celebrationColour 5s linear infinite!important;
 }
 @media(max-width:520px){.credit-by{font-size:8px!important}.credit-author{font-size:18px!important}}
+
+/* CORRECTED FINAL TYPE TREATMENT: flowing colours, compact gold year, clear creator credit */
+@keyframes flowingTextColours{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.topline,.kicker,.headline.gradient,.subline,.glass,.wish,.wish strong{
+ background:linear-gradient(100deg,#fff0a0 0%,#ff5478 16%,#ff9b43 30%,#54e69a 45%,#4bbdff 60%,#c28aff 76%,#ff75bd 90%,#fff0a0 100%)!important;
+ background-size:400% 100%!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:flowingTextColours 8s ease-in-out infinite!important;
+}
+.year{
+ font-size:clamp(88px,23vw,218px)!important;
+ font-weight:950!important;
+ letter-spacing:-.085em!important;
+ background:linear-gradient(180deg,#fff9d7 0%,#ffe9a0 20%,#e8bf61 46%,#b98232 68%,#ffe8a0 86%,#fff8d0 100%)!important;
+ background-size:100% 260%!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:goldYearShimmer 5s ease-in-out infinite alternate!important;
+ filter:drop-shadow(0 4px 15px #d8a94455)!important;
+}
+@keyframes goldYearShimmer{
+ from{background-position:50% 0%;filter:drop-shadow(0 3px 10px #d8a94444)}
+ to{background-position:50% 100%;filter:drop-shadow(0 5px 19px #f1ca6c88)}
+}
+.reflection{display:none!important}
+.signature{
+ position:fixed!important;left:50%!important;right:auto!important;
+ bottom:max(20px,calc(env(safe-area-inset-bottom) + 16px))!important;
+ transform:translateX(-50%)!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:3px!important;
+ width:max-content!important;max-width:calc(100vw - 28px)!important;
+ text-align:center!important;white-space:nowrap!important;
+ z-index:30!important;opacity:1!important;margin:0!important;
+}
+.credit-by{
+ display:block!important;font-size:9px!important;font-weight:600!important;
+ letter-spacing:.25em!important;color:#e5d8bd!important;
+ -webkit-text-fill-color:#e5d8bd!important;
+}
+.credit-divider{
+ display:block!important;font-size:11px!important;line-height:1.1!important;
+ letter-spacing:.2em!important;color:#f2d27d!important;
+ -webkit-text-fill-color:#f2d27d!important;
+}
+.credit-author{
+ display:block!important;font-size:clamp(18px,4.5vw,23px)!important;
+ font-weight:900!important;letter-spacing:.07em!important;font-style:normal!important;
+ background:linear-gradient(90deg,#ffe58a,#ff5a9e,#56caff,#65e69c,#ffe58a)!important;
+ background-size:350% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:flowingTextColours 5s ease-in-out infinite!important;
+ filter:drop-shadow(0 0 8px #dba9ff44)!important;
+}
+@media(max-height:650px){
+ .year{font-size:clamp(76px,19vh,150px)!important}
+ .signature{bottom:max(12px,calc(env(safe-area-inset-bottom) + 9px))!important}
+ .credit-by{font-size:8px!important}.credit-author{font-size:17px!important}
+}
 </style>
 </head>
 <body>
